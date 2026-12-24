@@ -1,0 +1,662 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Library edition",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": 1
+    },
+    "edition": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "release"
+      ]
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^([0-9a-f]{40}|uncommitted)$"
+    },
+    "license": {
+      "const": "CC-BY-4.0"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S(.*\\S)?$"
+        },
+        "goal": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "exercise": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "slug": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                "maxLength": 80
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^\\S(.*\\S)?$"
+              },
+              "short": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^\\S(.*\\S)?$"
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^\\S(.*\\S)?$"
+              },
+              "why": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^\\S(.*\\S)?$"
+              },
+              "requires": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                  "maxLength": 80
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "slug",
+              "title",
+              "short",
+              "summary",
+              "why",
+              "requires"
+            ]
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "slug",
+        "title",
+        "goal",
+        "exercise",
+        "concepts"
+      ]
+    },
+    "review": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "digest": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "editor": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^\\S(.*\\S)?$"
+            },
+            "drafted_with_ai": {
+              "type": "boolean"
+            },
+            "math": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "by": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^\\S(.*\\S)?$"
+                },
+                "on": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "decision": {
+                  "enum": [
+                    "approved",
+                    "changes_requested"
+                  ]
+                }
+              },
+              "required": [
+                "by",
+                "on",
+                "decision"
+              ]
+            },
+            "rights": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "by": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^\\S(.*\\S)?$"
+                },
+                "on": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "decision": {
+                  "enum": [
+                    "approved",
+                    "changes_requested"
+                  ]
+                }
+              },
+              "required": [
+                "by",
+                "on",
+                "decision"
+              ]
+            }
+          },
+          "required": [
+            "digest",
+            "editor",
+            "drafted_with_ai",
+            "math",
+            "rights"
+          ]
+        }
+      ]
+    },
+    "shelf": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 80
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^\\S(.*\\S)?$"
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^\\S(.*\\S)?$"
+          },
+          "topic": {
+            "enum": [
+              "probability",
+              "statistics",
+              "linear-algebra"
+            ]
+          },
+          "requires": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "maxLength": 80
+            },
+            "uniqueItems": true
+          },
+          "planned": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "summary",
+          "topic",
+          "requires",
+          "planned"
+        ]
+      }
+    },
+    "lessons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 80
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^\\S(.*\\S)?$"
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^\\S(.*\\S)?$"
+          },
+          "topic": {
+            "enum": [
+              "probability",
+              "statistics",
+              "linear-algebra"
+            ]
+          },
+          "minutes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "requires": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "maxLength": 80
+            },
+            "uniqueItems": true
+          },
+          "exercise": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 80
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^\\S(.*\\S)?$"
+                },
+                "authors": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^\\S(.*\\S)?$"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://"
+                },
+                "use": {
+                  "enum": [
+                    "further-reading",
+                    "reference"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "authors",
+                "url",
+                "use"
+              ]
+            }
+          },
+          "review": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "digest": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "editor": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^\\S(.*\\S)?$"
+                  },
+                  "drafted_with_ai": {
+                    "type": "boolean"
+                  },
+                  "math": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "by": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "^\\S(.*\\S)?$"
+                      },
+                      "on": {
+                        "type": "string",
+                        "format": "date"
+                      },
+                      "decision": {
+                        "enum": [
+                          "approved",
+                          "changes_requested"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "by",
+                      "on",
+                      "decision"
+                    ]
+                  },
+                  "rights": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "by": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "^\\S(.*\\S)?$"
+                      },
+                      "on": {
+                        "type": "string",
+                        "format": "date"
+                      },
+                      "decision": {
+                        "enum": [
+                          "approved",
+                          "changes_requested"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "by",
+                      "on",
+                      "decision"
+                    ]
+                  }
+                },
+                "required": [
+                  "digest",
+                  "editor",
+                  "drafted_with_ai",
+                  "math",
+                  "rights"
+                ]
+              }
+            ]
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                  "maxLength": 80
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^\\S(.*\\S)?$"
+                },
+                "blocks": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "kind": {
+                            "const": "html"
+                          },
+                          "html": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "html"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "kind": {
+                            "const": "groups"
+                          },
+                          "groups": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "caption": {
+                                "type": "string",
+                                "minLength": 1,
+                                "pattern": "^\\S(.*\\S)?$"
+                              },
+                              "first": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "pattern": "^\\S(.*\\S)?$"
+                                  },
+                                  "size": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "size"
+                                ]
+                              },
+                              "second": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "pattern": "^\\S(.*\\S)?$"
+                                  },
+                                  "size": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "size"
+                                ]
+                              },
+                              "both": {
+                                "type": "integer",
+                                "minimum": 0
+                              }
+                            },
+                            "required": [
+                              "caption",
+                              "first",
+                              "second",
+                              "both"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "groups"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "blocks"
+              ]
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "summary",
+          "topic",
+          "minutes",
+          "requires",
+          "exercise",
+          "sources",
+          "review",
+          "sections"
+        ]
+      }
+    },
+    "exercises": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 80
+          },
+          "facts": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^\\S(.*\\S)?$"
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^\\S(.*\\S)?$"
+          },
+          "answers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "part": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "whole": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "value": {
+                  "type": "string",
+                  "pattern": "^[0-9]+(\\.[0-9]+)?%$"
+                },
+                "correct": {
+                  "type": "boolean"
+                },
+                "verdict": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^\\S(.*\\S)?$"
+                },
+                "explanation": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^\\S(.*\\S)?$"
+                },
+                "next": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                  "maxLength": 80
+                }
+              },
+              "required": [
+                "part",
+                "whole",
+                "value",
+                "correct",
+                "verdict",
+                "explanation",
+                "next"
+              ]
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "facts",
+          "question",
+          "answers"
+        ]
+      }
+    }
+  },
+  "required": [
+    "format",
+    "edition",
+    "status",
+    "commit",
+    "license",
+    "digest",
+    "path",
+    "review",
+    "shelf",
+    "lessons",
+    "exercises"
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Review record",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "subject": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "editor": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\S(.*\\S)?$"
+    },
+    "drafted_with_ai": {
+      "type": "boolean"
+    },
+    "math": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S(.*\\S)?$"
+        },
+        "on": {
+          "type": "string",
+          "format": "date"
+        },
+        "decision": {
+          "enum": [
+            "approved",
+            "changes_requested"
+          ]
+        }
+      },
+      "required": [
+        "by",
+        "on",
+        "decision"
+      ]
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S(.*\\S)?$"
+        },
+        "on": {
+          "type": "string",
+          "format": "date"
+        },
+        "decision": {
+          "enum": [
+            "approved",
+            "changes_requested"
+          ]
+        }
+      },
+      "required": [
+        "by",
+        "on",
+        "decision"
+      ]
+    }
+  },
+  "required": [
+    "subject",
+    "digest",
+    "editor",
+    "drafted_with_ai",
+    "math",
+    "rights"
+  ]
+}

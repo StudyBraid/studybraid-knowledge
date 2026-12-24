@@ -1,0 +1,23 @@
+{
+  "name": "@studybraid/knowledge",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Reviewed StudyBraid lessons, exercises and learning paths",
+  "license": "SEE LICENSE IN README.md",
+  "type": "module",
+  "engines": { "node": ">=24.16.0" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "release": "node scripts/build.mjs --release",
+    "digest": "node scripts/build.mjs --digests",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "canonicalize": "2.1.0",
+    "katex": "0.19.1",
+    "markdown-it": "15.2.0",
+    "yaml": "2.9.1"
+  }
+}
