@@ -1,0 +1,19 @@
+id: 7c0b1f0e-52a4-4a63-9b0e-1d6b8f5c2b04
+slug: flagged-logins
+facts: Out of 1,000 logins, 100 are malicious. A check flags 90% of the malicious logins and 10% of the others.
+question: What share of flagged logins is malicious?
+answers:
+  - part: 90
+    whole: 180
+    value: 50%
+    correct: true
+    verdict: Yes, 50%.
+    explanation: The check flags 90 malicious logins and 90 of the 900 others. So 90 of the 180 flagged logins are malicious, and 90 ÷ 180 = 0.5.
+    next: library
+  - part: 90
+    whole: 100
+    value: 90%
+    correct: false
+    verdict: That is how many malicious logins were flagged.
+    explanation: 90 ÷ 100 starts from the malicious logins. The question starts from all flagged logins, and the check also flags 90 of the 900 others.
+    next: conditional-probability

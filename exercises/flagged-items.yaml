@@ -1,0 +1,19 @@
+id: 7c0b1f0e-52a4-4a63-9b0e-1d6b8f5c2b01
+slug: flagged-items
+facts: A system flags 10 items. 8 of them are defective. The batch has 20 defective items in total.
+question: What share of flagged items is defective?
+answers:
+  - part: 8
+    whole: 20
+    value: 40%
+    correct: false
+    verdict: That counts a different group.
+    explanation: 8 ÷ 20 is the share of all defective items that the system caught. The question asks about the 10 flagged items, so divide by 10.
+    next: ratios-and-fractions
+  - part: 8
+    whole: 10
+    value: 80%
+    correct: true
+    verdict: Yes, 80%.
+    explanation: 8 ÷ 10 compares the defective items with the group you were asked about. Dividing by 20 gives 40%, which answers a different question.
+    next: conditional-probability

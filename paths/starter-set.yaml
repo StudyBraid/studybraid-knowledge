@@ -1,0 +1,72 @@
+edition: 1
+path:
+  id: 7c0b1f0e-52a4-4a63-9b0e-1d6b8f5c2c01
+  slug: bayes-theorem
+  title: Bayes’ theorem
+  goal: bayes-theorem
+  exercise: flagged-items
+  concepts:
+    - slug: ratios-and-fractions
+      title: Ratios and fractions
+      short: Ratios
+      summary: A ratio compares a part with a whole. Before you divide, name the whole.
+      why: every probability is a share of some group.
+      requires: []
+    - slug: counting-outcomes
+      title: Counting outcomes
+      short: Counting outcomes
+      summary: List everything that can happen, then count the results you care about.
+      why: the count of all outcomes is your first denominator.
+      requires: [ratios-and-fractions]
+    - slug: conditional-probability
+      title: Conditional probability
+      short: Conditional probability
+      summary: Look only at the cases where the condition is true, then ask how many match.
+      why: “of the flagged items” sets the group you divide by.
+      requires: [ratios-and-fractions, counting-outcomes]
+    - slug: bayes-theorem
+      title: Bayes’ theorem
+      short: Bayes’ theorem
+      summary: Go from “how likely is a flag, given a defect” to “how likely is a defect, given a flag”.
+      why: it turns evidence into an updated belief.
+      requires: [conditional-probability]
+    - slug: machine-learning
+      title: Machine learning
+      short: Machine learning
+      summary: Models learn patterns from data, and many report how sure they are.
+      why: such a score is often read as a conditional probability.
+      requires: [bayes-theorem]
+shelf:
+  - ratios-and-fractions
+  - slug: counting-outcomes
+    title: Counting outcomes
+    summary: List what can happen before you measure it.
+    topic: probability
+    requires: [ratios-and-fractions]
+  - conditional-probability
+  - slug: independence
+    title: Independence
+    summary: Check whether one event tells you about another.
+    topic: probability
+    requires: [conditional-probability]
+  - bayes-theorem
+  - slug: random-variables
+    title: Random variables
+    summary: Give outcomes a number you can work with.
+    topic: statistics
+    requires: [counting-outcomes]
+  - slug: expected-value
+    title: Expected value
+    summary: Average over what could happen.
+    topic: statistics
+    requires: [random-variables]
+  - slug: variance
+    title: Variance
+    summary: Measure how far results spread from the average.
+    topic: statistics
+    requires: [expected-value]
+  - slug: vectors-and-dot-products
+    title: Vectors and dot products
+    summary: Compare two directions with one number.
+    topic: linear-algebra
+    requires: []

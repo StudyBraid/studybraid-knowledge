@@ -1,0 +1,19 @@
+id: 7c0b1f0e-52a4-4a63-9b0e-1d6b8f5c2b03
+slug: spam-filter
+facts: A filter checks 50 messages and marks 12 as spam. 9 of those really are spam. There are 15 spam messages in total.
+question: What share of the marked messages is spam?
+answers:
+  - part: 9
+    whole: 15
+    value: 60%
+    correct: false
+    verdict: That is the share of spam the filter caught.
+    explanation: 9 ÷ 15 starts from all 15 spam messages. The question starts from the 12 marked messages, so divide by 12.
+    next: ratios-and-fractions
+  - part: 9
+    whole: 12
+    value: 75%
+    correct: true
+    verdict: Yes, 75%.
+    explanation: 9 ÷ 12 = 0.75. The word “marked” sets the group, so the 12 marked messages are the denominator.
+    next: bayes-theorem

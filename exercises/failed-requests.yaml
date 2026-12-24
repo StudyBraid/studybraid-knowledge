@@ -1,0 +1,19 @@
+id: 7c0b1f0e-52a4-4a63-9b0e-1d6b8f5c2b02
+slug: failed-requests
+facts: A log has 40 requests. 10 of them failed, and 6 of the failed requests timed out. No other request timed out.
+question: What share of failed requests timed out?
+answers:
+  - part: 6
+    whole: 40
+    value: 15%
+    correct: false
+    verdict: That is the share of all requests.
+    explanation: 6 ÷ 40 starts from every request in the log. The question starts from the 10 failed requests, so divide by 10.
+    next: ratios-and-fractions
+  - part: 6
+    whole: 10
+    value: 60%
+    correct: true
+    verdict: Yes, 60%.
+    explanation: 6 ÷ 10 = 0.6. The words “of failed requests” name the whole, so the 10 failed requests are the denominator.
+    next: conditional-probability
