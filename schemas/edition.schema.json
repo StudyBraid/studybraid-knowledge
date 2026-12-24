@@ -5,7 +5,7 @@
   "additionalProperties": false,
   "properties": {
     "format": {
-      "const": 1
+      "const": 2
     },
     "edition": {
       "type": "integer",
@@ -339,6 +339,10 @@
               ]
             }
           },
+          "version": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
           "review": {
             "anyOf": [
               {
@@ -422,6 +426,10 @@
                 ]
               }
             ]
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1
           },
           "sections": {
             "type": "array",
@@ -555,7 +563,9 @@
           "requires",
           "exercise",
           "sources",
+          "version",
           "review",
+          "body",
           "sections"
         ]
       }

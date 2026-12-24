@@ -91,7 +91,8 @@ export function buildEdition(root, { release = false, commit = null } = {}) {
   checkPath(path, concepts, exercises, problems);
   checkExercises(exercises, new Set([path.exercise, ...[...lessons.values()].map((l) => l.value.exercise)]), concepts, problems);
 
-  const reviews = checkReviews(root, { lessons, check, release, problems });
+  const digests = reviewDigests(root);
+  const reviews = checkReviews(root, { digests, lessons, check, release, problems });
   if (release && !/^[0-9a-f]{40}$/.test(commit ?? '')) problems.push('a release needs a commit without local changes');
 
   const built = shelf.filter((entry) => !entry.planned && lessons.has(entry.slug)).map(({ slug }) => {
@@ -100,14 +101,16 @@ export function buildEdition(root, { release = false, commit = null } = {}) {
     if (!exercises.has(value.exercise)) problem(`the exercise "${value.exercise}" does not exist`);
     return {
       ...value,
+      version: digests[slug],
       review: reviews.get(slug) ?? null,
+      body: body.replace(/^\n+/, ''),
       sections: sections(body, { lessons, problem, checkGroups: (groups) => check('groups', file, groups) }),
     };
   });
   if (problems.length > 0) throw new ContentError(problems);
 
   const content = {
-    format: 1, edition: set.edition, status: release ? 'release' : 'draft', commit: commit ?? 'uncommitted', license: 'CC-BY-4.0',
+    format: 2, edition: set.edition, status: release ? 'release' : 'draft', commit: commit ?? 'uncommitted', license: 'CC-BY-4.0',
     path, review: reviews.get(PATH_SUBJECT) ?? null, shelf, lessons: built, exercises: [...exercises.values()].map((e) => e.value),
   };
   const edition = { ...content, digest: sha256(canonicalize(content)) };
@@ -183,8 +186,7 @@ function checkExercises(exercises, used, concepts, problems) {
 }
 
 /** Returns the current, approved reviews. Only a release fails without them. */
-function checkReviews(root, { lessons, check, release, problems }) {
-  const digests = reviewDigests(root);
+function checkReviews(root, { digests, lessons, check, release, problems }) {
   const approved = new Map();
   for (const name of names(root, 'reviews', '.yaml')) {
     if (!(name in digests)) problems.push(`reviews/${name}.yaml: there is nothing to review with this name`);

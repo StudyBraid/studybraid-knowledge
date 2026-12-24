@@ -15,7 +15,7 @@ const withBody = (t, body) => buildEdition(library(t, { change: (s) => { s.lesso
 
 test('a draft carries its status, commit, license and a digest of its content', (t) => {
   const { edition } = buildEdition(library(t), { commit: COMMIT });
-  assert.equal(edition.format, 1);
+  assert.equal(edition.format, 2);
   assert.equal(edition.edition, 1);
   assert.equal(edition.status, 'draft');
   assert.equal(edition.commit, COMMIT);
@@ -39,6 +39,28 @@ test('a lesson is split into sections that the contents list can link to', (t) =
   const edition = withBody(t, '## The idea\n\nOne.\n\n### Detail\n\nTwo.\n\n## Turn it around\n\nThree.\n');
   assert.deepEqual(edition.lessons[0].sections.map((s) => [s.id, s.title]), [['the-idea', 'The idea'], ['turn-it-around', 'Turn it around']]);
   assert.match(html(edition), /<h3>Detail<\/h3>/);
+});
+
+test('a lesson keeps its Markdown for the editor, without the frontmatter', (t) => {
+  const body = '## A\n\nRead [Quarters](quarters.md) about $x$.\n\n    code\n';
+  assert.equal(withBody(t, body).lessons[0].body, body);
+});
+
+test('a lesson names its version with and without a review', (t) => {
+  for (const review of [false, true]) {
+    const root = library(t, { review });
+    const [halves] = buildEdition(root, { commit: COMMIT }).edition.lessons;
+    assert.equal(halves.version, reviewDigests(root).halves);
+    assert.equal(halves.review?.digest, review ? halves.version : undefined);
+  }
+});
+
+test('a changed exercise gives only its lesson a new version', (t) => {
+  const versions = (change) => buildEdition(library(t, { change }), { commit: COMMIT }).edition.lessons.map((l) => l.version);
+  const before = versions(() => {});
+  const after = versions((s) => { s.exercises['half-of-eight'].facts = 'There are 8 items and 4 of them are blue.'; });
+  assert.notEqual(after[0], before[0]);
+  assert.equal(after[1], before[1]);
 });
 
 test('formulas become MathML without a stylesheet', (t) => {
